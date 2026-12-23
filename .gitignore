@@ -1,0 +1,14 @@
+\# Entorno virtual y Python
+venv/
+__pycache__/
+*.pyc
+
+# Archivos pesados de datos e imágenes (no subir a GitHub
+datos_hm/
+*.csv
+*.jpg
+*.png
+
+# Archivos del sistema
+.DS_Store
+.vscode/
