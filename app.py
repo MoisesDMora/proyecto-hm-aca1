@@ -4,9 +4,9 @@ import numpy as np
 import joblib
 
 # Configuración inicial de la página
-st.set_page_config(page_title="Simulador H&amp;M - ACA 1", layout="wide")
+st.set_page_config(page_title="Simulador H&M - ACA 1", layout="wide")
 
-st.title("🛒 Predicción del Perfil de Cliente - H&amp;M")
+st.title("🛒 Predicción del Perfil de Cliente - H&M")
 st.markdown("Aplicación interactiva para predecir el **Grupo de Edad** de un cliente según su comportamiento de compra utilizando el modelo de **Árbol de Decisión**.")
 
 # Cargar el modelo y escalador exportados
@@ -32,25 +32,25 @@ fn = 1 if fn_opt == "Sí" else 0
 
 # Botón de predicción
 if st.sidebar.button("🔮 Predecir Grupo de Edad"):
-    input_data = pd.DataFrame([[fn, active, total_transactions, total_spent, avg_price]],
+    input_data = pd.DataFrame([[fn, active, total_transactions, total_spent, avg_price]], 
                               columns=['fn', 'active', 'total_transactions', 'total_spent', 'avg_price'])
-
+    
     input_scaled = scaler.transform(input_data)
-
+    
     prediction = model.predict(input_scaled)
     probabilities = model.predict_proba(input_scaled)
-
-    label_map = {0: "Joven (&lt;25 años)", 1: "Adulto (25-50 años)", 2: "Senior (&gt;50 años)"}
-
+    
+    label_map = {0: "Joven (<25 años)", 1: "Adulto (25-50 años)", 2: "Senior (>50 años)"}
+    
     st.success(f"🎯 **Categoría Predicha:** {label_map[prediction[0]]}")
-                                                 
+    
     st.subheader("📈 Probabilidad por Rango de Edad")
     prob_df = pd.DataFrame({
         'Rango de Edad': ["Joven (<25)", "Adulto (25-50)", "Senior (>50)"],
         'Probabilidad (%)': [round(p * 100, 2) for p in probabilities[0]]
     })
     st.dataframe(prob_df, use_container_width=True)
-        
+
 # Sección explicativa de los modelos (Requisito ACA 1)
 with st.expander("📊 Ver Comparación de Algoritmos Entrenados (ACA N° 1)"):
     st.markdown("Resultados obtenidos tras entrenar y comparar **3 modelos** con más de 1.3 millones de registros:")
